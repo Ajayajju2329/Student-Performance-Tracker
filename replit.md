@@ -1,10 +1,11 @@
-# [Project name]
+# Student Performance Tracker
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A professional web application for tracking student academic records, analyzing performance trends, predicting future performance, and identifying at-risk students.
 
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/student-tracker run dev` — run the frontend dev server
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -14,6 +15,7 @@ _Replace the heading above with the project's name, and this line with one sente
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React 18 + Vite + Tailwind CSS + shadcn/ui + Recharts
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
@@ -22,15 +24,28 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — API contract (source of truth)
+- `lib/api-client-react/src/generated/` — generated React Query hooks
+- `lib/api-zod/src/generated/` — generated Zod schemas (used by server)
+- `lib/db/src/schema/students.ts` — DB schema (students table)
+- `artifacts/api-server/src/routes/students.ts` — student CRUD + report/prediction endpoints
+- `artifacts/api-server/src/routes/analytics.ts` — analytics/dashboard endpoints
+- `artifacts/student-tracker/src/` — React frontend
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Grade calculation (A+/A/B/C/D/F), pass/fail, risk level, and average marks are all computed server-side in route handlers — not stored in the DB — so they always reflect current subject marks.
+- At-risk detection is based on attendance < 75% (medium) or < 60% (critical), and average marks < 65% (medium) or < 50% (critical).
+- ML prediction uses a lightweight linear regression simulation (attendance + average as features) — no external ML library needed.
+- Subject marks are stored as JSONB in the DB to allow flexible subject sets without schema changes.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Home Dashboard with summary stats (total students, avg marks, attendance, at-risk count)
+- Student Records: searchable/filterable table, add/edit/delete with full form
+- Student Detail: full profile, subject grades, report card, recommendations, ML prediction
+- Analytics Dashboard: subject performance charts, grade distribution, class comparison, attendance trends, top performers
+- At-Risk Students: flagged students with risk factors and alert levels (warning/critical)
 
 ## User preferences
 
@@ -38,7 +53,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Always run `pnpm --filter @workspace/api-spec run codegen` after changing `openapi.yaml`
+- Grade/risk fields are computed at query time — do not try to store them in the DB
+- Subject marks are stored as JSONB — cast with `(row.subjects as SubjectMarks)` in routes
 
 ## Pointers
 

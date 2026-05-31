@@ -3,13 +3,18 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Student Performance Tracker API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: students
+    description: Student record management
+  - name: analytics
+    description: Performance analytics and dashboards
+
 paths:
   /healthz:
     get:
@@ -24,6 +29,269 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /students:
+    get:
+      operationId: listStudents
+      tags: [students]
+      summary: List all students
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: class
+          in: query
+          schema:
+            type: string
+        - name: gender
+          in: query
+          schema:
+            type: string
+        - name: riskLevel
+          in: query
+          schema:
+            type: string
+            enum: [low, medium, high]
+      responses:
+        "200":
+          description: List of students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Student"
+    post:
+      operationId: createStudent
+      tags: [students]
+      summary: Create a new student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StudentInput"
+      responses:
+        "201":
+          description: Created student
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+        "400":
+          description: Validation error
+
+  /students/{id}:
+    get:
+      operationId: getStudent
+      tags: [students]
+      summary: Get a student by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Student record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateStudent
+      tags: [students]
+      summary: Update a student record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StudentUpdate"
+      responses:
+        "200":
+          description: Updated student
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteStudent
+      tags: [students]
+      summary: Delete a student
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /students/{id}/report:
+    get:
+      operationId: getStudentReport
+      tags: [students]
+      summary: Get full report card for a student
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Student report card
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportCard"
+        "404":
+          description: Not found
+
+  /students/{id}/prediction:
+    get:
+      operationId: getStudentPrediction
+      tags: [students]
+      summary: Get ML performance prediction for a student
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Performance prediction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Prediction"
+        "404":
+          description: Not found
+
+  /analytics/dashboard:
+    get:
+      operationId: getDashboardSummary
+      tags: [analytics]
+      summary: Get high-level dashboard summary
+      responses:
+        "200":
+          description: Dashboard summary stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /analytics/subject-performance:
+    get:
+      operationId: getSubjectPerformance
+      tags: [analytics]
+      summary: Get subject-wise performance breakdown
+      responses:
+        "200":
+          description: Subject performance data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SubjectPerformance"
+
+  /analytics/grade-distribution:
+    get:
+      operationId: getGradeDistribution
+      tags: [analytics]
+      summary: Get grade distribution counts
+      responses:
+        "200":
+          description: Grade distribution
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GradeCount"
+
+  /analytics/class-comparison:
+    get:
+      operationId: getClassComparison
+      tags: [analytics]
+      summary: Get class-wise performance comparison
+      responses:
+        "200":
+          description: Class comparison data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClassStat"
+
+  /analytics/at-risk:
+    get:
+      operationId: getAtRiskStudents
+      tags: [analytics]
+      summary: Get list of at-risk students with alerts
+      responses:
+        "200":
+          description: At-risk students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AtRiskStudent"
+
+  /analytics/top-performers:
+    get:
+      operationId: getTopPerformers
+      tags: [analytics]
+      summary: Get top performing students
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Top performers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StudentRank"
+
+  /analytics/attendance-trends:
+    get:
+      operationId: getAttendanceTrends
+      tags: [analytics]
+      summary: Get attendance statistics and trend data
+      responses:
+        "200":
+          description: Attendance trends
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AttendanceTrends"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +302,294 @@ components:
       required:
         - status
 
+    SubjectMarks:
+      type: object
+      description: Per-subject marks (0-100)
+      properties:
+        math:
+          type: ["number", "null"]
+        science:
+          type: ["number", "null"]
+        english:
+          type: ["number", "null"]
+        history:
+          type: ["number", "null"]
+        geography:
+          type: ["number", "null"]
+        computerScience:
+          type: ["number", "null"]
+        art:
+          type: ["number", "null"]
+        physicalEducation:
+          type: ["number", "null"]
+
+    Student:
+      type: object
+      required: [id, studentId, name, gender, age, class, attendance, subjects, averageMarks, grade, percentage, passFail, riskLevel, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        studentId:
+          type: string
+        name:
+          type: string
+        gender:
+          type: string
+          enum: [male, female, other]
+        age:
+          type: integer
+        class:
+          type: string
+        attendance:
+          type: number
+          description: Attendance percentage (0-100)
+        subjects:
+          $ref: "#/components/schemas/SubjectMarks"
+        averageMarks:
+          type: number
+        grade:
+          type: string
+          enum: ["A+", "A", "B", "C", "D", "F"]
+        percentage:
+          type: number
+        passFail:
+          type: string
+          enum: [pass, fail]
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+        remarks:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    StudentInput:
+      type: object
+      required: [studentId, name, gender, age, class, attendance, subjects]
+      properties:
+        studentId:
+          type: string
+          minLength: 1
+        name:
+          type: string
+          minLength: 1
+        gender:
+          type: string
+          enum: [male, female, other]
+        age:
+          type: integer
+          minimum: 5
+          maximum: 25
+        class:
+          type: string
+          minLength: 1
+        attendance:
+          type: number
+          minimum: 0
+          maximum: 100
+        subjects:
+          $ref: "#/components/schemas/SubjectMarks"
+        remarks:
+          type: string
+
+    StudentUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        gender:
+          type: string
+          enum: [male, female, other]
+        age:
+          type: integer
+          minimum: 5
+          maximum: 25
+        class:
+          type: string
+        attendance:
+          type: number
+          minimum: 0
+          maximum: 100
+        subjects:
+          $ref: "#/components/schemas/SubjectMarks"
+        remarks:
+          type: string
+
+    ReportCard:
+      type: object
+      required: [student, subjectGrades, recommendations]
+      properties:
+        student:
+          $ref: "#/components/schemas/Student"
+        subjectGrades:
+          type: array
+          items:
+            $ref: "#/components/schemas/SubjectGrade"
+        recommendations:
+          type: array
+          items:
+            type: string
+        rank:
+          type: ["integer", "null"]
+        totalStudents:
+          type: ["integer", "null"]
+
+    SubjectGrade:
+      type: object
+      required: [subject, marks, grade, percentage, status]
+      properties:
+        subject:
+          type: string
+        marks:
+          type: number
+        grade:
+          type: string
+        percentage:
+          type: number
+        status:
+          type: string
+          enum: [pass, fail]
+
+    Prediction:
+      type: object
+      required: [studentId, currentAverage, predictedScore, growthTrend, confidence, model, recommendations]
+      properties:
+        studentId:
+          type: integer
+        currentAverage:
+          type: number
+        predictedScore:
+          type: number
+        growthTrend:
+          type: string
+          enum: [improving, stable, declining]
+        confidence:
+          type: number
+          description: Confidence score 0-1
+        model:
+          type: string
+          enum: [linear_regression, random_forest]
+        recommendations:
+          type: array
+          items:
+            type: string
+
+    DashboardSummary:
+      type: object
+      required: [totalStudents, averageMarks, averageAttendance, passRate, topPerformersCount, atRiskCount, gradeBreakdown]
+      properties:
+        totalStudents:
+          type: integer
+        averageMarks:
+          type: number
+        averageAttendance:
+          type: number
+        passRate:
+          type: number
+        topPerformersCount:
+          type: integer
+        atRiskCount:
+          type: integer
+        gradeBreakdown:
+          type: object
+          properties:
+            aPlus: { type: integer }
+            a: { type: integer }
+            b: { type: integer }
+            c: { type: integer }
+            d: { type: integer }
+            f: { type: integer }
+
+    SubjectPerformance:
+      type: object
+      required: [subject, averageMarks, highestMarks, lowestMarks, passRate]
+      properties:
+        subject:
+          type: string
+        averageMarks:
+          type: number
+        highestMarks:
+          type: number
+        lowestMarks:
+          type: number
+        passRate:
+          type: number
+
+    GradeCount:
+      type: object
+      required: [grade, count, percentage]
+      properties:
+        grade:
+          type: string
+        count:
+          type: integer
+        percentage:
+          type: number
+
+    ClassStat:
+      type: object
+      required: [class, studentCount, averageMarks, averageAttendance, passRate]
+      properties:
+        class:
+          type: string
+        studentCount:
+          type: integer
+        averageMarks:
+          type: number
+        averageAttendance:
+          type: number
+        passRate:
+          type: number
+
+    AtRiskStudent:
+      type: object
+      required: [student, riskFactors, alertLevel]
+      properties:
+        student:
+          $ref: "#/components/schemas/Student"
+        riskFactors:
+          type: array
+          items:
+            type: string
+        alertLevel:
+          type: string
+          enum: [warning, critical]
+
+    StudentRank:
+      type: object
+      required: [student, rank, averageMarks]
+      properties:
+        student:
+          $ref: "#/components/schemas/Student"
+        rank:
+          type: integer
+        averageMarks:
+          type: number
+
+    AttendanceTrends:
+      type: object
+      required: [overall, byClass, lowAttendanceCount, criticalAttendanceCount]
+      properties:
+        overall:
+          type: number
+        byClass:
+          type: array
+          items:
+            type: object
+            required: [class, averageAttendance]
+            properties:
+              class:
+                type: string
+              averageAttendance:
+                type: number
+        lowAttendanceCount:
+          type: integer
+          description: Students below 75% attendance
+        criticalAttendanceCount:
+          type: integer
+          description: Students below 60% attendance

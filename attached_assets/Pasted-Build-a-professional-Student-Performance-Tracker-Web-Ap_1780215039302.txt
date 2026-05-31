@@ -1,0 +1,255 @@
+Build a professional Student Performance Tracker Web Application using Python, Streamlit, Plotly, Pandas, NumPy, and Scikit-Learn.
+
+Project Title:
+Student Performance Tracker
+
+Objective:
+Develop a complete student performance management and analytics system that tracks academic records, analyzes performance trends, predicts future performance, and identifies at-risk students using machine learning.
+
+--------------------------------------------------
+Core Requirements
+--------------------------------------------------
+
+Support:
+
+1. Built-in Sample Student Dataset
+2. User Uploaded CSV Dataset
+
+--------------------------------------------------
+1. Home Dashboard
+--------------------------------------------------
+
+Create a professional landing page containing:
+
+- Project overview
+- Features summary
+- Analytics workflow
+- Navigation sidebar
+- Educational insights section
+
+--------------------------------------------------
+2. Student Record Management
+--------------------------------------------------
+
+Features:
+
+- Add Student Records
+- Edit Student Records
+- Delete Student Records
+- View Student Details
+- Search Students
+- Filter Students
+
+Student Information:
+
+- Student ID
+- Student Name
+- Gender
+- Age
+- Class
+- Attendance Percentage
+- Subject Marks
+
+--------------------------------------------------
+3. Dataset Upload & Management
+--------------------------------------------------
+
+Features:
+
+- Upload CSV Dataset
+- Validate Dataset
+- Dataset Preview
+- Data Type Analysis
+- Missing Value Detection
+- Duplicate Record Detection
+
+--------------------------------------------------
+4. Data Preprocessing
+--------------------------------------------------
+
+Implement:
+
+- Missing Value Handling
+- Duplicate Removal
+- Data Cleaning
+- Feature Scaling
+- Categorical Encoding
+
+Display preprocessing summary.
+
+--------------------------------------------------
+5. Academic Performance Analytics
+--------------------------------------------------
+
+Generate:
+
+- Subject-wise Performance Analysis
+- Average Marks Analysis
+- Student Ranking
+- Class-wise Comparison
+- Attendance Analysis
+- Grade Distribution
+
+--------------------------------------------------
+6. Grade Calculation System
+--------------------------------------------------
+
+Automatically calculate:
+
+A+ : 90-100
+
+A : 80-89
+
+B : 70-79
+
+C : 60-69
+
+D : 50-59
+
+F : Below 50
+
+Display:
+
+- Grade
+- Percentage
+- Pass/Fail Status
+
+--------------------------------------------------
+7. Interactive Visualization Dashboard
+--------------------------------------------------
+
+Create interactive Plotly visualizations:
+
+- Subject Performance Charts
+- Student Ranking Charts
+- Attendance Trends
+- Grade Distribution
+- Class Performance Dashboard
+- Top Performer Analysis
+
+--------------------------------------------------
+8. Machine Learning Prediction
+--------------------------------------------------
+
+Implement prediction models:
+
+- Linear Regression
+- Random Forest Regressor
+
+Predict:
+
+- Future Performance
+- Expected Score
+- Academic Growth Trend
+
+--------------------------------------------------
+9. At-Risk Student Detection
+--------------------------------------------------
+
+Automatically identify students who:
+
+- Have low attendance
+- Have poor academic performance
+- Show declining trends
+
+Generate alerts and recommendations.
+
+--------------------------------------------------
+10. Student Report Card Generator
+--------------------------------------------------
+
+Generate report cards containing:
+
+- Student Details
+- Subject Marks
+- Percentage
+- Grade
+- Attendance
+- Teacher Remarks
+
+--------------------------------------------------
+11. Recommendation Engine
+--------------------------------------------------
+
+Generate personalized recommendations:
+
+- Improve attendance
+- Focus on weak subjects
+- Performance improvement tips
+- Study plan suggestions
+
+--------------------------------------------------
+12. Export Features
+--------------------------------------------------
+
+Allow users to:
+
+- Download Student Records
+- Download Report Cards
+- Export Analytics Results
+- Export Predictions as CSV
+
+--------------------------------------------------
+13. Analytics Dashboard
+--------------------------------------------------
+
+Create a dedicated dashboard showing:
+
+- Total Students
+- Average Marks
+- Attendance Statistics
+- Top Performers
+- At-Risk Students
+- Performance Trends
+
+--------------------------------------------------
+14. Documentation
+--------------------------------------------------
+
+Generate:
+
+README.md
+
+requirements.txt
+
+--------------------------------------------------
+Project Structure
+--------------------------------------------------
+
+StudentPerformanceTracker/
+
+├── app.py
+├── datasets/
+├── reports/
+├── assets/
+├── models/
+├── utils/
+├── README.md
+└── requirements.txt
+
+--------------------------------------------------
+Technical Requirements
+--------------------------------------------------
+
+Use:
+
+- Python
+- Streamlit
+- Plotly
+- Pandas
+- NumPy
+- Scikit-Learn
+
+Requirements:
+
+- Professional UI
+- Interactive Dashboard
+- Error Handling
+- Modular Code Structure
+- Production Ready Design
+
+Run command:
+
+streamlit run app.py
+
+Generate complete production-ready code with all required files.
